@@ -149,7 +149,8 @@ export default function CreatePage() {
           const min = range?.min;
           const max = range?.max;
           const name = f?.label || body.field;
-          setFieldErrors({ [body.field]: `${name} is out of range: allowed ${min}..${max}${f?.unit ? ` ${f.unit}` : ''}, got ${body.value_received}.` });
+          const msg = body.message || `${name} is out of range: allowed ${min}..${max}${f?.unit ? ` ${f.unit}` : ''}, got ${body.value_received}.`;
+          setFieldErrors({ [body.field]: String(msg) });
           setError(null);
           return;
         }

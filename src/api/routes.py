@@ -1355,13 +1355,24 @@ def _template_by_id(template_id: str) -> dict[str, Any]:
 
 
 def _template_422(field: str, allowed_range: dict[str, Any], value: Any) -> HTTPException:
+    preset = allowed_range.get("preset")
+    min_v = allowed_range.get("min")
+    max_v = allowed_range.get("max")
+    if min_v is not None or max_v is not None:
+        bounds = f"allowed range {min_v}..{max_v}"
+    elif allowed_range.get("allowed_values") is not None:
+        bounds = f"allowed values: {', '.join(map(str, allowed_range['allowed_values']))}"
+    else:
+        bounds = "see allowed_range"
+    if preset:
+        bounds += f" (fab preset: {preset})"
     return HTTPException(
         status_code=422,
         detail={
             "field": field,
             "allowed_range": allowed_range,
             "value_received": value,
-            "message": f"Field '{field}' is out of range.",
+            "message": f"Field '{field}' is out of range: {bounds}; got {value}.",
         },
     )
 
