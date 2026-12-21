@@ -1,0 +1,277 @@
+{
+ "status": "DEMO",
+ "records": [
+  {
+   "id": "fab-001",
+   "name": "Proway Electronic Manufacturing",
+   "city": "Pune",
+   "state": "Maharashtra",
+   "lat": 18.5204,
+   "lng": 73.8567,
+   "capabilities": [
+    "pcb_fabrication",
+    "smt_assembly",
+    "box_build"
+   ],
+   "layers": 2,
+   "min_trace_mm": 0.15,
+   "source_name": "DEMO synthetic data (not a quote)",
+   "source_url": "https://example.com/demo",
+   "retrieved_on": "2026-12-21",
+   "verified": true
+  },
+  {
+   "id": "fab-002",
+   "name": "Edesign Labs",
+   "city": "Bangalore",
+   "state": "Karnataka",
+   "lat": 12.9716,
+   "lng": 77.5946,
+   "capabilities": [
+    "pcb_fabrication",
+    "prototype_pcb"
+   ],
+   "layers": 2,
+   "min_trace_mm": 0.127,
+   "source_name": "DEMO synthetic data (not a quote)",
+   "source_url": "https://example.com/demo",
+   "retrieved_on": "2026-12-21",
+   "verified": true
+  },
+  {
+   "id": "fab-003",
+   "name": "Sarakon Systems",
+   "city": "Bangalore",
+   "state": "Karnataka",
+   "lat": 12.9716,
+   "lng": 77.5946,
+   "capabilities": [
+    "pcb_fabrication",
+    "quick_turn"
+   ],
+   "layers": 4,
+   "min_trace_mm": 0.1,
+   "source_name": "DEMO synthetic data (not a quote)",
+   "source_url": "https://example.com/demo",
+   "retrieved_on": "2026-12-21",
+   "verified": true
+  },
+  {
+   "id": "fab-004",
+   "name": "Sanjaya Electronics Fab",
+   "city": "Mumbai",
+   "state": "Maharashtra",
+   "lat": 19.076,
+   "lng": 72.8777,
+   "capabilities": [
+    "pcb_fabrication",
+    "smt_assembly"
+   ],
+   "layers": 4,
+   "min_trace_mm": 0.09,
+   "source_name": "DEMO synthetic data (not a quote)",
+   "source_url": "https://example.com/demo",
+   "retrieved_on": "2026-12-21",
+   "verified": true
+  },
+  {
+   "id": "fab-005",
+   "name": "Imsys Prototyping",
+   "city": "Chennai",
+   "state": "Tamil Nadu",
+   "lat": 13.0827,
+   "lng": 80.2707,
+   "capabilities": [
+    "pcb_fabrication",
+    "cnc_routing"
+   ],
+   "layers": 6,
+   "min_trace_mm": 0.15,
+   "source_name": "DEMO synthetic data (not a quote)",
+   "source_url": "https://example.com/demo",
+   "retrieved_on": "2026-12-21",
+   "verified": true
+  },
+  {
+   "id": "fab-006",
+   "name": "Circuits King Fab",
+   "city": "Delhi",
+   "state": "Delhi",
+   "lat": 28.6139,
+   "lng": 77.209,
+   "capabilities": [
+    "pcb_fabrication",
+    "rapid_prototyping"
+   ],
+   "layers": 8,
+   "min_trace_mm": 0.127,
+   "source_name": "DEMO synthetic data (not a quote)",
+   "source_url": "https://example.com/demo",
+   "retrieved_on": "2026-12-21",
+   "verified": true
+  },
+  {
+   "id": "fab-007",
+   "name": "AeroPCB Services",
+   "city": "Hyderabad",
+   "state": "Telangana",
+   "lat": 17.385,
+   "lng": 78.4867,
+   "capabilities": [
+    "aerospace_pcb",
+    "hdi_pcb"
+   ],
+   "layers": 2,
+   "min_trace_mm": 0.1,
+   "source_name": "DEMO synthetic data (not a quote)",
+   "source_url": "https://example.com/demo",
+   "retrieved_on": "2026-12-21",
+   "verified": true
+  },
+  {
+   "id": "fab-008",
+   "name": "Kishore Industries Circuits",
+   "city": "Pune",
+   "state": "Maharashtra",
+   "lat": 18.5204,
+   "lng": 73.8567,
+   "capabilities": [
+    "pcb_fabrication",
+    "silkscreen",
+    "drilling"
+   ],
+   "layers": 2,
+   "min_trace_mm": 0.09,
+   "source_name": "DEMO synthetic data (not a quote)",
+   "source_url": "https://example.com/demo",
+   "retrieved_on": "2026-12-21",
+   "verified": true
+  },
+  {
+   "id": "fab-009",
+   "name": "Nova PCB Solutions",
+   "city": "Bangalore",
+   "state": "Karnataka",
+   "lat": 12.9716,
+   "lng": 77.5946,
+   "capabilities": [
+    "pcb_fabrication",
+    "pcb_assembly"
+   ],
+   "layers": 4,
+   "min_trace_mm": 0.15,
+   "source_name": "DEMO synthetic data (not a quote)",
+   "source_url": "https://example.com/demo",
+   "retrieved_on": "2026-12-21",
+   "verified": true
+  },
+  {
+   "id": "fab-010",
+   "name": "Rapidx Circuit Fab",
+   "city": "Mumbai",
+   "state": "Maharashtra",
+   "lat": 19.076,
+   "lng": 72.8777,
+   "capabilities": [
+    "pcb_fabrication",
+    "quick_turn"
+   ],
+   "layers": 4,
+   "min_trace_mm": 0.127,
+   "source_name": "DEMO synthetic data (not a quote)",
+   "source_url": "https://example.com/demo",
+   "retrieved_on": "2026-12-21",
+   "verified": true
+  },
+  {
+   "id": "fab-011",
+   "name": "Sunil Fabworks",
+   "city": "Ahmedabad",
+   "state": "Gujarat",
+   "lat": 23.0225,
+   "lng": 72.5714,
+   "capabilities": [
+    "pcb_fabrication",
+    "smt_assembly"
+   ],
+   "layers": 6,
+   "min_trace_mm": 0.1,
+   "source_name": "DEMO synthetic data (not a quote)",
+   "source_url": "https://example.com/demo",
+   "retrieved_on": "2026-12-21",
+   "verified": true
+  },
+  {
+   "id": "fab-012",
+   "name": "Rapid Turn Circuits",
+   "city": "Chennai",
+   "state": "Tamil Nadu",
+   "lat": 13.0827,
+   "lng": 80.2707,
+   "capabilities": [
+    "pcb_fabrication",
+    "fast_turn"
+   ],
+   "layers": 8,
+   "min_trace_mm": 0.09,
+   "source_name": "DEMO synthetic data (not a quote)",
+   "source_url": "https://example.com/demo",
+   "retrieved_on": "2026-12-21",
+   "verified": true
+  },
+  {
+   "id": "fab-013",
+   "name": "Krishna Circuit Board",
+   "city": "Delhi",
+   "state": "Delhi",
+   "lat": 28.6139,
+   "lng": 77.209,
+   "capabilities": [
+    "pcb_fabrication",
+    "solder_mask"
+   ],
+   "layers": 2,
+   "min_trace_mm": 0.15,
+   "source_name": "DEMO synthetic data (not a quote)",
+   "source_url": "https://example.com/demo",
+   "retrieved_on": "2026-12-21",
+   "verified": true
+  },
+  {
+   "id": "fab-014",
+   "name": "Fibertech PCB",
+   "city": "Hyderabad",
+   "state": "Telangana",
+   "lat": 17.385,
+   "lng": 78.4867,
+   "capabilities": [
+    "rf_pcb",
+    "high_speed"
+   ],
+   "layers": 2,
+   "min_trace_mm": 0.127,
+   "source_name": "DEMO synthetic data (not a quote)",
+   "source_url": "https://example.com/demo",
+   "retrieved_on": "2026-12-21",
+   "verified": true
+  },
+  {
+   "id": "fab-015",
+   "name": "National Circuits (NATCO)",
+   "city": "Bangalore",
+   "state": "Karnataka",
+   "lat": 12.9716,
+   "lng": 77.5946,
+   "capabilities": [
+    "pcb_fabrication",
+    "box_build"
+   ],
+   "layers": 4,
+   "min_trace_mm": 0.1,
+   "source_name": "DEMO synthetic data (not a quote)",
+   "source_url": "https://example.com/demo",
+   "retrieved_on": "2026-12-21",
+   "verified": true
+  }
+ ]
+}

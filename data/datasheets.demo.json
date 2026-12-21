@@ -1,0 +1,1237 @@
+{
+ "status": "DEMO",
+ "datasheets": {
+  "p-mcu-002": {
+   "voltage_range_v": [
+    3.0,
+    3.6
+   ],
+   "pin_count": 30,
+   "package": "board"
+  },
+  "p-mcu-003": {
+   "voltage_range_v": [
+    3.0,
+    3.6
+   ],
+   "pin_count": 30,
+   "package": "ATmega328P"
+  },
+  "p-mcu-004": {
+   "voltage_range_v": [
+    3.0,
+    3.6
+   ],
+   "pin_count": 8,
+   "package": "DIP-8"
+  },
+  "p-mcu-005": {
+   "voltage_range_v": [
+    3.0,
+    3.6
+   ],
+   "pin_count": 30,
+   "package": "USB-serial"
+  },
+  "p-sensor-001": {
+   "voltage_range_v": [
+    2.4,
+    3.6
+   ],
+   "pin_count": 8,
+   "package": "module"
+  },
+  "p-sensor-002": {
+   "voltage_range_v": [
+    2.4,
+    3.6
+   ],
+   "pin_count": 8,
+   "package": "breakout"
+  },
+  "p-sensor-003": {
+   "voltage_range_v": [
+    2.4,
+    3.6
+   ],
+   "pin_count": 8,
+   "package": "HC-SR501"
+  },
+  "p-sensor-004": {
+   "voltage_range_v": [
+    2.4,
+    3.6
+   ],
+   "pin_count": 4,
+   "package": "HC-SR04"
+  },
+  "p-sensor-006": {
+   "voltage_range_v": [
+    2.4,
+    3.6
+   ],
+   "pin_count": 8,
+   "package": "module"
+  },
+  "p-sensor-007": {
+   "voltage_range_v": [
+    2.4,
+    3.6
+   ],
+   "pin_count": 8,
+   "package": "module"
+  },
+  "p-sensor-008": {
+   "voltage_range_v": [
+    2.4,
+    3.6
+   ],
+   "pin_count": 8,
+   "package": "module"
+  },
+  "p-passive-003": {
+   "voltage_range_v": [
+    0.0,
+    50.0
+   ],
+   "pin_count": 2,
+   "package": "100uF"
+  },
+  "p-passive-004": {
+   "voltage_range_v": [
+    0.0,
+    50.0
+   ],
+   "pin_count": 2,
+   "package": "trimmer"
+  },
+  "p-passive-005": {
+   "voltage_range_v": [
+    0.0,
+    50.0
+   ],
+   "pin_count": 2,
+   "package": "HC49S"
+  },
+  "p-power-001": {
+   "voltage_range_v": [
+    4.5,
+    28.0
+   ],
+   "pin_count": 8,
+   "package": "SOT-223"
+  },
+  "p-power-003": {
+   "voltage_range_v": [
+    4.5,
+    28.0
+   ],
+   "pin_count": 89,
+   "package": "SOT-89"
+  },
+  "p-power-004": {
+   "voltage_range_v": [
+    4.5,
+    28.0
+   ],
+   "pin_count": 8,
+   "package": "module"
+  },
+  "p-power-005": {
+   "voltage_range_v": [
+    4.5,
+    28.0
+   ],
+   "pin_count": 8,
+   "package": "module"
+  },
+  "p-connector-001": {
+   "voltage_range_v": [
+    0.0,
+    50.0
+   ],
+   "pin_count": 4,
+   "package": "16Pin"
+  },
+  "p-connector-002": {
+   "voltage_range_v": [
+    0.0,
+    50.0
+   ],
+   "pin_count": 4,
+   "package": "4Pin"
+  },
+  "p-connector-003": {
+   "voltage_range_v": [
+    0.0,
+    50.0
+   ],
+   "pin_count": 4,
+   "package": "row"
+  },
+  "p-connector-004": {
+   "voltage_range_v": [
+    0.0,
+    50.0
+   ],
+   "pin_count": 4,
+   "package": "2P"
+  },
+  "p-actuator-001": {
+   "voltage_range_v": [
+    3.0,
+    12.0
+   ],
+   "pin_count": 3,
+   "package": "servo"
+  },
+  "p-actuator-002": {
+   "voltage_range_v": [
+    3.0,
+    12.0
+   ],
+   "pin_count": 3,
+   "package": "module"
+  },
+  "p-memory-001": {
+   "voltage_range_v": [
+    1.7,
+    3.6
+   ],
+   "pin_count": 8,
+   "package": "SOIC8"
+  },
+  "p-radio-001": {
+   "voltage_range_v": [
+    2.7,
+    3.6
+   ],
+   "pin_count": 16,
+   "package": "module"
+  },
+  "p-radio-002": {
+   "voltage_range_v": [
+    2.7,
+    3.6
+   ],
+   "pin_count": 16,
+   "package": "module"
+  },
+  "p-radio-003": {
+   "voltage_range_v": [
+    2.7,
+    3.6
+   ],
+   "pin_count": 16,
+   "package": "433MHz"
+  },
+  "p-radio-004": {
+   "voltage_range_v": [
+    2.7,
+    3.6
+   ],
+   "pin_count": 16,
+   "package": "module"
+  },
+  "p-radio-005": {
+   "voltage_range_v": [
+    2.7,
+    3.6
+   ],
+   "pin_count": 16,
+   "package": "module"
+  },
+  "p-display-001": {
+   "voltage_range_v": [
+    3.0,
+    5.5
+   ],
+   "pin_count": 4,
+   "package": "I2C"
+  },
+  "p-display-002": {
+   "voltage_range_v": [
+    3.0,
+    5.5
+   ],
+   "pin_count": 4,
+   "package": "SPI"
+  },
+  "p-display-003": {
+   "voltage_range_v": [
+    3.0,
+    5.5
+   ],
+   "pin_count": 4,
+   "package": "anode"
+  },
+  "p-led-002": {
+   "voltage_range_v": [
+    1.8,
+    3.3
+   ],
+   "pin_count": 2,
+   "package": "metre"
+  },
+  "p-driver-001": {
+   "voltage_range_v": [
+    4.5,
+    36.0
+   ],
+   "pin_count": 16,
+   "package": "driver"
+  },
+  "p-driver-002": {
+   "voltage_range_v": [
+    4.5,
+    36.0
+   ],
+   "pin_count": 16,
+   "package": "driver"
+  },
+  "p-driver-003": {
+   "voltage_range_v": [
+    4.5,
+    36.0
+   ],
+   "pin_count": 16,
+   "package": "optocoupler"
+  },
+  "p-power-006": {
+   "voltage_range_v": [
+    4.5,
+    28.0
+   ],
+   "pin_count": 8,
+   "package": "BMS"
+  },
+  "p-power-007": {
+   "voltage_range_v": [
+    4.5,
+    28.0
+   ],
+   "pin_count": 8,
+   "package": "mini"
+  },
+  "p-sensor-009": {
+   "voltage_range_v": [
+    2.4,
+    3.6
+   ],
+   "pin_count": 8,
+   "package": "switch"
+  },
+  "p-connector-005": {
+   "voltage_range_v": [
+    0.0,
+    50.0
+   ],
+   "pin_count": 4,
+   "package": "40P"
+  },
+  "p-passive-006": {
+   "voltage_range_v": [
+    0.0,
+    50.0
+   ],
+   "pin_count": 2,
+   "package": "0805"
+  },
+  "p-actuator-003": {
+   "voltage_range_v": [
+    3.0,
+    12.0
+   ],
+   "pin_count": 3,
+   "package": "module"
+  },
+  "p-memory-002": {
+   "voltage_range_v": [
+    1.7,
+    3.6
+   ],
+   "pin_count": 8,
+   "package": "SOIC8"
+  },
+  "p-radio-006": {
+   "voltage_range_v": [
+    2.7,
+    3.6
+   ],
+   "pin_count": 3,
+   "package": "V3"
+  },
+  "p-mcu-fix": {
+   "voltage_range_v": [
+    3.0,
+    3.6
+   ],
+   "pin_count": 30,
+   "package": "RP2040"
+  },
+  "p-sensor-010": {
+   "voltage_range_v": [
+    2.4,
+    3.6
+   ],
+   "pin_count": 8,
+   "package": "interface"
+  },
+  "p-sensor-011": {
+   "voltage_range_v": [
+    2.4,
+    3.6
+   ],
+   "pin_count": 8,
+   "package": "reader"
+  },
+  "p-connector-006": {
+   "voltage_range_v": [
+    0.0,
+    50.0
+   ],
+   "pin_count": 4,
+   "package": "8P"
+  },
+  "p-driver-004": {
+   "voltage_range_v": [
+    4.5,
+    36.0
+   ],
+   "pin_count": 16,
+   "package": "8-channel"
+  },
+  "p-power-008": {
+   "voltage_range_v": [
+    4.5,
+    28.0
+   ],
+   "pin_count": 8,
+   "package": "IC"
+  },
+  "p-passive-007": {
+   "voltage_range_v": [
+    0.0,
+    50.0
+   ],
+   "pin_count": 2,
+   "package": "1%"
+  },
+  "p-passive-008": {
+   "voltage_range_v": [
+    0.0,
+    50.0
+   ],
+   "pin_count": 2,
+   "package": "50V"
+  },
+  "p-radio-007": {
+   "voltage_range_v": [
+    2.7,
+    3.6
+   ],
+   "pin_count": 16,
+   "package": "kit"
+  },
+  "p-mcu-006": {
+   "voltage_range_v": [
+    3.0,
+    3.6
+   ],
+   "pin_count": 30,
+   "package": "kit"
+  },
+  "p-mcu-010": {
+   "voltage_range_v": [
+    3.0,
+    3.6
+   ],
+   "pin_count": 30,
+   "package": "DevKitC"
+  },
+  "p-mcu-011": {
+   "voltage_range_v": [
+    3.0,
+    3.6
+   ],
+   "pin_count": 30,
+   "package": "DevKitC"
+  },
+  "p-mcu-012": {
+   "voltage_range_v": [
+    3.0,
+    3.6
+   ],
+   "pin_count": 144,
+   "package": "Nucleo-144"
+  },
+  "p-mcu-013": {
+   "voltage_range_v": [
+    3.0,
+    3.6
+   ],
+   "pin_count": 64,
+   "package": "Nucleo-64"
+  },
+  "p-mcu-014": {
+   "voltage_range_v": [
+    3.0,
+    3.6
+   ],
+   "pin_count": 30,
+   "package": "Breakout"
+  },
+  "p-mcu-015": {
+   "voltage_range_v": [
+    3.0,
+    3.6
+   ],
+   "pin_count": 30,
+   "package": "Board"
+  },
+  "p-mcu-016": {
+   "voltage_range_v": [
+    3.0,
+    3.6
+   ],
+   "pin_count": 30,
+   "package": "Kit"
+  },
+  "p-mcu-017": {
+   "voltage_range_v": [
+    3.0,
+    3.6
+   ],
+   "pin_count": 30,
+   "package": "Board"
+  },
+  "p-mcu-018": {
+   "voltage_range_v": [
+    3.0,
+    3.6
+   ],
+   "pin_count": 30,
+   "package": "MimXRT1060-EVK"
+  },
+  "p-mcu-019": {
+   "voltage_range_v": [
+    3.0,
+    3.6
+   ],
+   "pin_count": 2,
+   "package": "2"
+  },
+  "p-mcu-020": {
+   "voltage_range_v": [
+    3.0,
+    3.6
+   ],
+   "pin_count": 3,
+   "package": "ESP32C3"
+  },
+  "p-sensor-012": {
+   "voltage_range_v": [
+    2.4,
+    3.6
+   ],
+   "pin_count": 8,
+   "package": "Sensor"
+  },
+  "p-sensor-013": {
+   "voltage_range_v": [
+    2.4,
+    3.6
+   ],
+   "pin_count": 8,
+   "package": "Sensor"
+  },
+  "p-sensor-014": {
+   "voltage_range_v": [
+    2.4,
+    3.6
+   ],
+   "pin_count": 8,
+   "package": "Sensor"
+  },
+  "p-sensor-015": {
+   "voltage_range_v": [
+    2.4,
+    3.6
+   ],
+   "pin_count": 8,
+   "package": "Oximeter"
+  },
+  "p-sensor-016": {
+   "voltage_range_v": [
+    2.4,
+    3.6
+   ],
+   "pin_count": 8,
+   "package": "Sensor"
+  },
+  "p-sensor-017": {
+   "voltage_range_v": [
+    2.4,
+    3.6
+   ],
+   "pin_count": 8,
+   "package": "Monitor"
+  },
+  "p-sensor-018": {
+   "voltage_range_v": [
+    2.4,
+    3.6
+   ],
+   "pin_count": 8,
+   "package": "Humidity/Temperature"
+  },
+  "p-sensor-019": {
+   "voltage_range_v": [
+    2.4,
+    3.6
+   ],
+   "pin_count": 8,
+   "package": "Module"
+  },
+  "p-sensor-020": {
+   "voltage_range_v": [
+    2.4,
+    3.6
+   ],
+   "pin_count": 8,
+   "package": "Sensor"
+  },
+  "p-passive-010": {
+   "voltage_range_v": [
+    0.0,
+    50.0
+   ],
+   "pin_count": 2,
+   "package": "1%"
+  },
+  "p-passive-011": {
+   "voltage_range_v": [
+    0.0,
+    50.0
+   ],
+   "pin_count": 2,
+   "package": "10V"
+  },
+  "p-passive-012": {
+   "voltage_range_v": [
+    0.0,
+    50.0
+   ],
+   "pin_count": 2,
+   "package": "16V"
+  },
+  "p-passive-013": {
+   "voltage_range_v": [
+    0.0,
+    50.0
+   ],
+   "pin_count": 2,
+   "package": "1%"
+  },
+  "p-passive-015": {
+   "voltage_range_v": [
+    0.0,
+    50.0
+   ],
+   "pin_count": 2,
+   "package": "1%"
+  },
+  "p-passive-016": {
+   "voltage_range_v": [
+    0.0,
+    50.0
+   ],
+   "pin_count": 2,
+   "package": "10V"
+  },
+  "p-passive-017": {
+   "voltage_range_v": [
+    0.0,
+    50.0
+   ],
+   "pin_count": 2,
+   "package": "1%"
+  },
+  "p-passive-018": {
+   "voltage_range_v": [
+    0.0,
+    50.0
+   ],
+   "pin_count": 2,
+   "package": "50V"
+  },
+  "p-passive-019": {
+   "voltage_range_v": [
+    0.0,
+    50.0
+   ],
+   "pin_count": 2,
+   "package": "50V"
+  },
+  "p-passive-020": {
+   "voltage_range_v": [
+    0.0,
+    50.0
+   ],
+   "pin_count": 2,
+   "package": "100V"
+  },
+  "p-connector-007": {
+   "voltage_range_v": [
+    0.0,
+    50.0
+   ],
+   "pin_count": 4,
+   "package": "Receptacle"
+  },
+  "p-connector-008": {
+   "voltage_range_v": [
+    0.0,
+    50.0
+   ],
+   "pin_count": 4,
+   "package": "20Pin"
+  },
+  "p-connector-009": {
+   "voltage_range_v": [
+    0.0,
+    50.0
+   ],
+   "pin_count": 4,
+   "package": "Slot"
+  },
+  "p-connector-010": {
+   "voltage_range_v": [
+    0.0,
+    50.0
+   ],
+   "pin_count": 4,
+   "package": "1FF"
+  },
+  "p-connector-011": {
+   "voltage_range_v": [
+    0.0,
+    50.0
+   ],
+   "pin_count": 4,
+   "package": "Receptacle"
+  },
+  "p-connector-012": {
+   "voltage_range_v": [
+    0.0,
+    50.0
+   ],
+   "pin_count": 4,
+   "package": "Connector"
+  },
+  "p-connector-013": {
+   "voltage_range_v": [
+    0.0,
+    50.0
+   ],
+   "pin_count": 4,
+   "package": "3.5mm"
+  },
+  "p-connector-014": {
+   "voltage_range_v": [
+    0.0,
+    50.0
+   ],
+   "pin_count": 4,
+   "package": "Male"
+  },
+  "p-connector-015": {
+   "voltage_range_v": [
+    0.0,
+    50.0
+   ],
+   "pin_count": 4,
+   "package": "Magnetic"
+  },
+  "p-connector-016": {
+   "voltage_range_v": [
+    0.0,
+    50.0
+   ],
+   "pin_count": 4,
+   "package": "10Pin"
+  },
+  "p-actuator-004": {
+   "voltage_range_v": [
+    3.0,
+    12.0
+   ],
+   "pin_count": 3,
+   "package": "Motor"
+  },
+  "p-actuator-005": {
+   "voltage_range_v": [
+    3.0,
+    12.0
+   ],
+   "pin_count": 3,
+   "package": "SG92R"
+  },
+  "p-actuator-006": {
+   "voltage_range_v": [
+    3.0,
+    12.0
+   ],
+   "pin_count": 3,
+   "package": "12V"
+  },
+  "p-actuator-007": {
+   "voltage_range_v": [
+    3.0,
+    12.0
+   ],
+   "pin_count": 3,
+   "package": "6V"
+  },
+  "p-actuator-008": {
+   "voltage_range_v": [
+    3.0,
+    12.0
+   ],
+   "pin_count": 3,
+   "package": "A4988"
+  },
+  "p-actuator-009": {
+   "voltage_range_v": [
+    3.0,
+    12.0
+   ],
+   "pin_count": 3,
+   "package": "Type"
+  },
+  "p-actuator-010": {
+   "voltage_range_v": [
+    3.0,
+    12.0
+   ],
+   "pin_count": 3,
+   "package": "100mm"
+  },
+  "p-display-004": {
+   "voltage_range_v": [
+    3.0,
+    5.5
+   ],
+   "pin_count": 4,
+   "package": "Display"
+  },
+  "p-display-005": {
+   "voltage_range_v": [
+    3.0,
+    5.5
+   ],
+   "pin_count": 4,
+   "package": "Touch"
+  },
+  "p-display-006": {
+   "voltage_range_v": [
+    3.0,
+    5.5
+   ],
+   "pin_count": 64,
+   "package": "128x64"
+  },
+  "p-display-007": {
+   "voltage_range_v": [
+    3.0,
+    5.5
+   ],
+   "pin_count": 4,
+   "package": "Parallel"
+  },
+  "p-display-008": {
+   "voltage_range_v": [
+    3.0,
+    5.5
+   ],
+   "pin_count": 4,
+   "package": "Display"
+  },
+  "p-display-009": {
+   "voltage_range_v": [
+    3.0,
+    5.5
+   ],
+   "pin_count": 4,
+   "package": "2.4inch"
+  },
+  "p-display-010": {
+   "voltage_range_v": [
+    3.0,
+    5.5
+   ],
+   "pin_count": 4,
+   "package": "Scale"
+  },
+  "p-display-011": {
+   "voltage_range_v": [
+    3.0,
+    5.5
+   ],
+   "pin_count": 4,
+   "package": "Touch"
+  },
+  "p-display-012": {
+   "voltage_range_v": [
+    3.0,
+    5.5
+   ],
+   "pin_count": 32,
+   "package": "128x32"
+  },
+  "p-driver-005": {
+   "voltage_range_v": [
+    4.5,
+    36.0
+   ],
+   "pin_count": 16,
+   "package": "Driver"
+  },
+  "p-driver-006": {
+   "voltage_range_v": [
+    4.5,
+    36.0
+   ],
+   "pin_count": 16,
+   "package": "Driver"
+  },
+  "p-driver-007": {
+   "voltage_range_v": [
+    4.5,
+    36.0
+   ],
+   "pin_count": 16,
+   "package": "Driver"
+  },
+  "p-driver-008": {
+   "voltage_range_v": [
+    4.5,
+    36.0
+   ],
+   "pin_count": 16,
+   "package": "Driver"
+  },
+  "p-driver-009": {
+   "voltage_range_v": [
+    4.5,
+    36.0
+   ],
+   "pin_count": 16,
+   "package": "Driver"
+  },
+  "p-driver-010": {
+   "voltage_range_v": [
+    4.5,
+    36.0
+   ],
+   "pin_count": 16,
+   "package": "24V"
+  },
+  "p-driver-011": {
+   "voltage_range_v": [
+    4.5,
+    36.0
+   ],
+   "pin_count": 16,
+   "package": "Driver"
+  },
+  "p-driver-012": {
+   "voltage_range_v": [
+    4.5,
+    36.0
+   ],
+   "pin_count": 16,
+   "package": "Driver"
+  },
+  "p-memory-003": {
+   "voltage_range_v": [
+    1.7,
+    3.6
+   ],
+   "pin_count": 8,
+   "package": "512KB"
+  },
+  "p-memory-004": {
+   "voltage_range_v": [
+    1.7,
+    3.6
+   ],
+   "pin_count": 8,
+   "package": "2MB"
+  },
+  "p-memory-005": {
+   "voltage_range_v": [
+    1.7,
+    3.6
+   ],
+   "pin_count": 8,
+   "package": "8MB"
+  },
+  "p-memory-006": {
+   "voltage_range_v": [
+    1.7,
+    3.6
+   ],
+   "pin_count": 8,
+   "package": "2KB"
+  },
+  "p-memory-007": {
+   "voltage_range_v": [
+    1.7,
+    3.6
+   ],
+   "pin_count": 8,
+   "package": "64KB"
+  },
+  "p-memory-008": {
+   "voltage_range_v": [
+    1.7,
+    3.6
+   ],
+   "pin_count": 8,
+   "package": "32MB"
+  },
+  "p-memory-009": {
+   "voltage_range_v": [
+    1.7,
+    3.6
+   ],
+   "pin_count": 8,
+   "package": "32KB"
+  },
+  "p-memory-010": {
+   "voltage_range_v": [
+    1.7,
+    3.6
+   ],
+   "pin_count": 8,
+   "package": "64KB"
+  },
+  "p-radio-008": {
+   "voltage_range_v": [
+    2.7,
+    3.6
+   ],
+   "pin_count": 16,
+   "package": "868MHz"
+  },
+  "p-radio-009": {
+   "voltage_range_v": [
+    2.7,
+    3.6
+   ],
+   "pin_count": 16,
+   "package": "433MHz"
+  },
+  "p-radio-010": {
+   "voltage_range_v": [
+    2.7,
+    3.6
+   ],
+   "pin_count": 16,
+   "package": "433MHz"
+  },
+  "p-radio-011": {
+   "voltage_range_v": [
+    2.7,
+    3.6
+   ],
+   "pin_count": 16,
+   "package": "915MHz"
+  },
+  "p-radio-012": {
+   "voltage_range_v": [
+    2.7,
+    3.6
+   ],
+   "pin_count": 16,
+   "package": "433MHz"
+  },
+  "p-radio-013": {
+   "voltage_range_v": [
+    2.7,
+    3.6
+   ],
+   "pin_count": 16,
+   "package": "Module"
+  },
+  "p-radio-014": {
+   "voltage_range_v": [
+    2.7,
+    3.6
+   ],
+   "pin_count": 1,
+   "package": "Cat.1"
+  },
+  "p-radio-015": {
+   "voltage_range_v": [
+    2.7,
+    3.6
+   ],
+   "pin_count": 16,
+   "package": "Module"
+  },
+  "p-power-009": {
+   "voltage_range_v": [
+    4.5,
+    28.0
+   ],
+   "pin_count": 8,
+   "package": "Module"
+  },
+  "p-power-010": {
+   "voltage_range_v": [
+    4.5,
+    28.0
+   ],
+   "pin_count": 8,
+   "package": "LDO"
+  },
+  "p-power-011": {
+   "voltage_range_v": [
+    4.5,
+    28.0
+   ],
+   "pin_count": 8,
+   "package": "LDO"
+  },
+  "p-power-012": {
+   "voltage_range_v": [
+    4.5,
+    28.0
+   ],
+   "pin_count": 8,
+   "package": "3A"
+  },
+  "p-power-014": {
+   "voltage_range_v": [
+    4.5,
+    28.0
+   ],
+   "pin_count": 8,
+   "package": "5A"
+  },
+  "p-power-015": {
+   "voltage_range_v": [
+    4.5,
+    28.0
+   ],
+   "pin_count": 8,
+   "package": "Charger"
+  },
+  "p-power-016": {
+   "voltage_range_v": [
+    4.5,
+    28.0
+   ],
+   "pin_count": 8,
+   "package": "Charger"
+  },
+  "p-power-017": {
+   "voltage_range_v": [
+    4.5,
+    28.0
+   ],
+   "pin_count": 8,
+   "package": "5V"
+  },
+  "p-power-018": {
+   "voltage_range_v": [
+    4.5,
+    28.0
+   ],
+   "pin_count": 8,
+   "package": "3.3V"
+  },
+  "p-led-003": {
+   "voltage_range_v": [
+    1.8,
+    3.3
+   ],
+   "pin_count": 2,
+   "package": "20mA"
+  },
+  "p-led-004": {
+   "voltage_range_v": [
+    1.8,
+    3.3
+   ],
+   "pin_count": 2,
+   "package": "20mA"
+  },
+  "p-led-005": {
+   "voltage_range_v": [
+    1.8,
+    3.3
+   ],
+   "pin_count": 2,
+   "package": "60LED/m"
+  },
+  "p-led-006": {
+   "voltage_range_v": [
+    1.8,
+    3.3
+   ],
+   "pin_count": 2,
+   "package": "940nm"
+  },
+  "p-led-007": {
+   "voltage_range_v": [
+    1.8,
+    3.3
+   ],
+   "pin_count": 2,
+   "package": "5mm"
+  },
+  "p-led-008": {
+   "voltage_range_v": [
+    1.8,
+    3.3
+   ],
+   "pin_count": 2,
+   "package": "Cathode"
+  },
+  "p-led-009": {
+   "voltage_range_v": [
+    1.8,
+    3.3
+   ],
+   "pin_count": 2,
+   "package": "20mA"
+  },
+  "p-led-010": {
+   "voltage_range_v": [
+    1.8,
+    3.3
+   ],
+   "pin_count": 2,
+   "package": "White"
+  },
+  "p-led-011": {
+   "voltage_range_v": [
+    1.8,
+    3.3
+   ],
+   "pin_count": 2,
+   "package": "30LED/m"
+  },
+  "p-led-012": {
+   "voltage_range_v": [
+    1.8,
+    3.3
+   ],
+   "pin_count": 2,
+   "package": "20mA"
+  }
+ }
+}
