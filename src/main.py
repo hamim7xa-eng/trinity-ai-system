@@ -94,6 +94,13 @@ def fastapi_validation_handler(request: Request, exc: FastAPIValidationError) ->
 
 @app.exception_handler(StarletteHTTPException)
 def http_handler(request: Request, exc: StarletteHTTPException) -> JSONResponse:
+    if (
+        isinstance(exc.detail, dict)
+        and "field" in exc.detail
+        and "allowed_range" in exc.detail
+        and "value_received" in exc.detail
+    ):
+        return JSONResponse(status_code=exc.status_code, content=exc.detail)
     err = {"code": "http_error", "message": str(exc.detail), "details": {"status_code": exc.status_code}}
     return JSONResponse(status_code=exc.status_code, content={"success": False, "errors": [err]})
 

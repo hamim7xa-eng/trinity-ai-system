@@ -224,6 +224,31 @@ class CADCatalog(BaseModel):
 # -------------------------------------------------------------- generic ---
 
 
+
+
+class TemplateField(BaseModel):
+    name: str
+    label: str
+    unit: str = ""
+    type: str = "number"
+    min: float | int | None = None
+    max: float | int | None = None
+    default: float | int | str | bool | None = None
+    help_text: str = ""
+
+
+class TemplateOut(BaseModel):
+    id: str
+    kind: str
+    title: str
+    description: str = ""
+    fields: list[TemplateField] = Field(default_factory=list)
+    requires_native: bool = False
+
+
+class TemplateGenerateRequest(BaseModel):
+    values: dict[str, Any] = Field(default_factory=dict)
+
 class ExecuteRequest(BaseModel):
     """Generic entry point used by the workflow engine / future LLM tool-calls."""
 

@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import asyncio
 import json
+import math
 import re
 import shutil
 import uuid
@@ -45,7 +46,7 @@ from src.core.errors import (
 from src.core.logging_config import get_logger
 from src.engines.cad.engine import ALWAYS_SUPPORTED_FORMATS, DEFAULT_OUTPUTS
 from src.engines.cad.step import kernel_info
-from src.engines.cad.parts import get_part, list_supported_types
+from src.engines.cad.parts import check_parameter_bounds, get_part, list_supported_types
 from src.engines.crosscheck.fix import record_diff
 from src.engines.crosscheck.record import (
     DesignRecord,
@@ -85,6 +86,8 @@ from src.models.schemas import (
     RunResponse,
     StreamPlanRequest,
     ToolResponse,
+    TemplateGenerateRequest,
+    TemplateOut,
     UpdateApplyRequest,
     WorkflowExecuteRequest,
     WorkflowExecuteResponse,
@@ -1160,6 +1163,212 @@ def cad_catalog() -> dict:
         "default_outputs": list(DEFAULT_OUTPUTS),
         "outputs": availability,
     }
+
+
+def _cad_templates() -> list[dict[str, Any]]:
+    templates: list[dict[str, Any]] = []
+    for part in (get_part(name) for name in list_supported_types()):
+        fields = []
+        for spec in part.parameters:
+            max_v = spec.max
+            if max_v is None and spec.allowed_values is not None:
+                max_v = max(spec.allowed_values)
+            if max_v is None:
+                max_v = 1000
+            fields.append(
+                {
+                    "name": spec.name,
+                    "label": spec.label,
+                    "unit": spec.unit,
+                    "type": "integer" if spec.integer else "number",
+                    "min": _clean_number(spec.min),
+                    "max": _clean_number(max_v),
+                    "default": _clean_number(spec.default),
+                    "help_text": spec.description,
+                    "min_exclusive": spec.min_exclusive,
+                    "allowed_values": (
+                        [_clean_number(v) for v in spec.allowed_values]
+                        if spec.allowed_values is not None
+                        else None
+                    ),
+                }
+            )
+        templates.append(
+            {
+                "id": f"cad-{part.name}",
+                "kind": "cad",
+                "title": part.title or part.name,
+                "description": part.description,
+                "fields": fields,
+                "requires_native": False,
+            }
+        )
+    return templates
+
+
+def _reference_templates() -> list[dict[str, Any]]:
+    from src.engines.crosscheck import library
+
+    templates: list[dict[str, Any]] = []
+    for design in library.library_designs():
+        design_id = str(design.get("design_id") or "")
+        if not design_id:
+            continue
+        meta = design.get("meta") or {}
+        notes = str(meta.get("notes") or design_id)
+        # PCB template fields: board width/height (reference settings) with honest defaults.
+        fields = [
+            {
+                "name": "width_mm",
+                "label": "Board width",
+                "unit": "mm",
+                "type": "number",
+                "min": 10,
+                "max": 500,
+                "default": 50,
+                "help_text": "Board width in mm.",
+            },
+            {
+                "name": "height_mm",
+                "label": "Board height",
+                "unit": "mm",
+                "type": "number",
+                "min": 10,
+                "max": 500,
+                "default": 40,
+                "help_text": "Board height in mm.",
+            },
+        ]
+        templates.append(
+            {
+                "id": f"pcb-{design_id}",
+                "kind": "pcb",
+                "title": notes,
+                "description": f"Reference PCB design ({design_id}).",
+                "fields": fields,
+                "requires_native": False,
+                "reference_design_id": design_id,
+            }
+        )
+    return templates
+
+
+def _all_templates() -> list[dict[str, Any]]:
+    return [*_cad_templates(), *_reference_templates()]
+
+
+def _template_by_id(template_id: str) -> dict[str, Any]:
+    for template in _all_templates():
+        if template["id"] == template_id:
+            return template
+    raise HTTPException(status_code=404, detail=f"Unknown template '{template_id}'")
+
+
+def _template_422(field: str, allowed_range: dict[str, Any], value: Any) -> HTTPException:
+    return HTTPException(
+        status_code=422,
+        detail={
+            "field": field,
+            "allowed_range": allowed_range,
+            "value_received": value,
+            "message": f"Field '{field}' is out of range.",
+        },
+    )
+
+
+def _validate_template_values(template: dict[str, Any], values: dict[str, Any]) -> dict[str, Any]:
+    cleaned: dict[str, Any] = {}
+    for field in template.get("fields", []):
+        name = field["name"]
+        if name not in values:
+            if field.get("default") is not None:
+                value = field["default"]
+            else:
+                raise HTTPException(
+                    status_code=422,
+                    detail={
+                        "field": name,
+                        "allowed_range": {"min": field.get("min"), "max": field.get("max")},
+                        "value_received": None,
+                        "message": f"Field '{name}' is required.",
+                    },
+                )
+        else:
+            value = values[name]
+        if field.get("type") in ("number", "integer"):
+            if isinstance(value, bool) or not isinstance(value, (int, float)):
+                raise _template_422(name, {"min": field.get("min"), "max": field.get("max")}, value)
+            num = float(value)
+            if not math.isfinite(num):
+                raise _template_422(name, {"min": field.get("min"), "max": field.get("max")}, value)
+            min_v = field.get("min")
+            max_v = field.get("max")
+            min_excl = bool(field.get("min_exclusive"))
+            if min_v is not None:
+                if min_excl and num <= float(min_v):
+                    raise _template_422(name, {"min": min_v, "max": max_v, "min_exclusive": True}, value)
+                if (not min_excl) and num < float(min_v):
+                    raise _template_422(name, {"min": min_v, "max": max_v, "min_exclusive": False}, value)
+            if max_v is not None and num > float(max_v):
+                raise _template_422(name, {"min": min_v, "max": max_v, "min_exclusive": min_excl}, value)
+            if field.get("type") == "integer":
+                if not num.is_integer():
+                    raise _template_422(name, {"min": min_v, "max": max_v, "integer": True}, value)
+                cleaned[name] = int(num)
+            else:
+                cleaned[name] = num
+        else:
+            cleaned[name] = value
+    return cleaned
+
+
+@router.get("/templates", response_model=list[TemplateOut])
+def list_templates() -> list[dict[str, Any]]:
+    """Typed template catalog for the no-LLM create flow."""
+    return _all_templates()
+
+
+@router.post("/templates/{template_id}/generate")
+async def generate_template(template_id: str, req: TemplateGenerateRequest) -> dict[str, Any]:
+    template = _template_by_id(template_id)
+    values = _validate_template_values(template, req.values or {})
+    if template["kind"] == "cad":
+        part_name = template["id"].removeprefix("cad-")
+        # Bounds source of truth: part parameter specs / check_parameter_bounds.
+        try:
+            check_parameter_bounds(part_name, {k: float(v) for k, v in values.items()})
+        except RequestValidationError as exc:
+            # Convert to required 422 shape.
+            field = None
+            for f in template.get("fields", []):
+                name = f["name"]
+                if name in values:
+                    try:
+                        check_parameter_bounds(part_name, {name: float(values[name])})
+                    except RequestValidationError:
+                        field = name
+                        break
+            if field is None and template.get("fields"):
+                field = template["fields"][0]["name"]
+            fdef = next((f for f in template.get("fields", []) if f["name"] == field), {})
+            raise _template_422(
+                field or "parameters",
+                {"min": fdef.get("min"), "max": fdef.get("max"), "min_exclusive": bool(fdef.get("min_exclusive"))},
+                values.get(field),
+            ) from exc
+        parameters = {"type": part_name, "parameters": values, "outputs": list(DEFAULT_OUTPUTS)}
+        return await asyncio.to_thread(job_manager.run_sync, "cad", "generate", parameters)
+
+    if template["kind"] == "pcb":
+        design_id = str(template.get("reference_design_id") or template["id"].removeprefix("pcb-"))
+        # Validate dimensions already done. Use project-from-reference as the PCB operation.
+        record = await project_from_reference(design_id)
+        # Attach requested board settings (do not fake generation beyond reference copy).
+        record.setdefault("metadata", {})
+        record["metadata"]["template_values"] = values
+        return {"success": True, "template_id": template["id"], "kind": "pcb", "record": record}
+
+    raise HTTPException(status_code=400, detail=f"Unsupported template kind '{template.get('kind')}'")
 
 
 @router.post("/requirements/execute", response_model=ToolResponse)
