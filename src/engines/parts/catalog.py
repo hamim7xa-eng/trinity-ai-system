@@ -23,7 +23,7 @@ import math
 from pathlib import Path
 from typing import Any
 
-from src.verified_data import DataStatus, load_dataset
+from src.verified_data import DataStatus, load_dataset, load_demo_datasheets
 
 __all__ = [
     "PartsCatalog",
@@ -366,6 +366,19 @@ def load_parts_with_status(
             entry["source"] = record["source_name"]
             entry["price_note"] = f"Verified source: {record['source_name']}"
         catalog = PartsCatalog(entries)
+
+    if status is DataStatus.DEMO:
+        demo_sheets = load_demo_datasheets()
+        entries = catalog.entries()
+        for entry in entries:
+            if entry.get("datasheet") in (None, {}):
+                sheet = demo_sheets.get(entry["id"])
+                if sheet:
+                    entry["datasheet"] = dict(sheet)
+            if entry.get("price_inr") is not None:
+                entry["price_note"] = "DEMO DATA: synthetic price, not a quote"
+        catalog = PartsCatalog(entries)
+
     return catalog, status
 
 
@@ -481,7 +494,7 @@ def load_fabs_with_status(
     ``UNVERIFIED_PLACEHOLDER`` when none are.
     """
     fabs = _load_fabs_catalog(path)
-    records, _ = load_dataset("g15", root=dataset_root)
+    records, dataset_status = load_dataset("g15", root=dataset_root)
     verified = {record["id"]: record for record in records if record["verified"]}
     seen: set[str] = set()
 
@@ -521,6 +534,11 @@ def load_fabs_with_status(
                 "data_status": DataStatus.VERIFIED.value,
             }
         )
+
+    if dataset_status is DataStatus.DEMO:
+        for fab in fabs:
+            fab["data_status"] = DataStatus.DEMO.value
+        return fabs, DataStatus.DEMO
 
     verified_rows = sum(
         1 for fab in fabs if fab["data_status"] == DataStatus.VERIFIED.value
