@@ -114,6 +114,14 @@ the items still open before a real production launch.
   `TRINITY_TERMS_OF_SERVICE`, `TRINITY_DESIGN_OWNERSHIP`). Legal review is
   still required before production.
 
+## Demo data mode
+- **On (MVP/demo):** set `TRINITY_DEMO_DATA=1` (see `.env.dummy`). The API serves synthetic demo datasets (`data/g14.demo.json`, `data/g15.demo.json`, `data/datasheets.demo.json`) for parts prices, fab capabilities, and missing datasheet facts.
+- **Always labelled:** demo data is never reported as `VERIFIED`. It carries status `DEMO` (worst rank, below `UNVERIFIED_PLACEHOLDER`) and every surface labels it DEMO (parts/fabs API `data_status`, UI purple "DEMO DATA (synthetic)" badge, design report/page warning, cross-check HTML note).
+- **Safety guard:** demo mode is refused if `RAZORPAY_KEY_ID` starts with `rzp_live`. `scripts/validate-data.py --require-real` never accepts demo data (explicit `root` ignores demo mode).
+- **Go live (real data):** remove `TRINITY_DEMO_DATA`, add real `data/g14.json` and `data/g15.json` with verified provenance, then run:
+  - `python scripts/validate-data.py g14 --require-real`
+  - `python scripts/validate-data.py g15 --require-real`
+
 ## Known dummy-mode boundary (by design, not hidden)
 - The mixed prompt "Solve ..., design ..., generate PCB ..., create firmware
   ..." routed to ONE domain honestly errors at that domain; multi-domain
