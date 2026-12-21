@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import Link from 'next/link';
 import type { ExecutionStage, RunResponse, TrinityResult } from '@/lib/api/trinity';
 import EngineeringCommand from './EngineeringCommand';
 import RunStepsPanel from './RunStepsPanel';
@@ -51,6 +52,16 @@ export default function TrinityWorkspace() {
 
   return (
     <>
+      <div className="container" style={{ paddingTop: 24, paddingBottom: 8 }}>
+        <div className="ws-panel" style={{ display: 'flex', justifyContent: 'space-between', gap: 16, alignItems: 'center', flexWrap: 'wrap' }}>
+          <div>
+            <div className="section-label">GUIDED CREATE</div>
+            <h2 style={{ margin: '6px 0 8px' }}>Build from a template (no chat)</h2>
+            <p className="ws-empty" style={{ margin: 0 }}>Pick a CAD or PCB template, enter values, generate real artifacts.</p>
+          </div>
+          <Link href="/create" className="btn btn-primary">Open Create</Link>
+        </div>
+      </div>
       <EngineeringCommand onResult={handleResult} onStageChange={setStage} onRun={setRun} />
 
       <div className="app-scroll">

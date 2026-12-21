@@ -6,10 +6,12 @@ import { usePathname } from 'next/navigation';
 import { useTheme } from '@/components/trinity/ThemeProvider';
 
 const navLinks = [
+  { href: '/create', label: 'Create' },
   { href: '/', label: 'Workspace' },
   { href: '/systems', label: 'Systems' },
   { href: '/projects', label: 'Artifacts' },
   { href: '/about', label: 'About' },
+  { href: '/chat', label: 'Chat (Experimental)' },
   { href: '/login', label: 'Log in' },
 ];
 
@@ -77,8 +79,8 @@ export default function Navbar() {
             <span aria-hidden="true">{theme === 'light' ? '◐' : '◑'}</span>
             <span>{theme === 'light' ? 'DARK' : 'LIGHT'}</span>
           </button>
-          <Link href="/" className="btn btn-primary">
-            OPEN WORKSPACE
+          <Link href="/create" className="btn btn-primary">
+            CREATE
           </Link>
         </div>
 
@@ -98,8 +100,8 @@ export default function Navbar() {
             {link.label}
           </Link>
         ))}
-        <Link href="/" onClick={closeMenu}>
-          Open Workspace
+        <Link href="/create" onClick={closeMenu}>
+          Create
         </Link>
       </div>
 
