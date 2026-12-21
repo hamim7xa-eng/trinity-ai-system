@@ -233,7 +233,13 @@ def render_html(report: dict[str, Any]) -> str:
         f"{counts['WARN']} warn, {counts['FAIL']} fail</span></p>"
     )
     data_status = str(report.get("data_status", "UNVERIFIED_PLACEHOLDER"))
-    if data_status != "VERIFIED":
+    if data_status == "DEMO":
+        parts.append(
+            '<p class="data-unverified"><b>DEMO DATA.</b> '
+            "Prices, fab capabilities and part datasheet facts are synthetic. "
+            "Verdicts that rely on part datasheets are not real.</p>"
+        )
+    elif data_status != "VERIFIED":
         parts.append(
             f'<p class="data-unverified"><b>Unverified data.</b> '
             f"Parts price and fabrication capability data: {_esc(data_status)}. "

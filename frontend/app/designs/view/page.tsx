@@ -259,7 +259,12 @@ export default function DesignRecordPage() {
               ? 'VERIFIED report — every implemented check passed.'
               : `Not VERIFIED: ${failed.length} FAIL, ${warned.length} WARN, ${passed.length} PASS.`}
           </p>
-          {report && report.data_status !== 'VERIFIED' && (
+          {report && report.data_status === 'DEMO' && (
+            <p className="ws-empty" data-testid="verification-data-warning">
+              DEMO DATA: prices, fab capabilities and part datasheet facts are synthetic. Verdicts that rely on part datasheets are not real.
+            </p>
+          )}
+          {report && report.data_status !== 'VERIFIED' && report.data_status !== 'DEMO' && (
             <p className="ws-empty" data-testid="verification-data-warning">
               Unverified data: parts pricing and fabrication capabilities are {report.data_status ?? 'UNKNOWN'}. No check
               verdict above consumes them; any price or fab choice that relies on them is not verified.
