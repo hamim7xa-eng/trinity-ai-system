@@ -28,11 +28,15 @@ def test_template_fields_have_min_max_default():
         assert t["kind"] in ("cad", "pcb")
         assert isinstance(t["fields"], list)
         for f in t["fields"]:
-            assert "min" in f and f["min"] is not None
-            assert "max" in f and f["max"] is not None
-            assert "default" in f and f["default"] is not None
             assert f["name"]
             assert f["label"]
+            assert "default" in f and f["default"] is not None
+            if f.get("type") in ("number", "integer"):
+                assert "min" in f and f["min"] is not None
+                assert "max" in f and f["max"] is not None
+            else:
+                # non-numeric fields must declare allowed values
+                assert f.get("allowed_values")
 
 
 def test_template_generate_out_of_range_returns_422_shape():
@@ -86,6 +90,33 @@ def test_template_generate_pcb_reference():
     assert body["record"]["record_id"]
 
 
+def test_fab_preset_blocks_bad_board():
+    with TestClient(app) as client:
+        # track width below JLC standard minimum should be blocked
+        resp = client.post(
+            "/api/templates/pcb-board-led-blinker/generate",
+            json={"values": {"width_mm": 60, "height_mm": 40, "track_width_mm": 0.1, "clearance_mm": 0.2, "fab_preset": "jlc_standard"}},
+        )
+    assert resp.status_code == 422
+    body = resp.json()
+    assert body["field"] == "track_width_mm"
+    assert body["allowed_range"]["min"] == 0.127
+    assert body["allowed_range"]["preset"] == "jlc_standard"
+    assert body["value_received"] == 0.1
+
+
+def test_fab_preset_blocks_bad_clearance():
+    with TestClient(app) as client:
+        resp = client.post(
+            "/api/templates/pcb-board-led-blinker/generate",
+            json={"values": {"width_mm": 60, "height_mm": 40, "track_width_mm": 0.2, "clearance_mm": 0.1, "fab_preset": "oshpark_2layer"}},
+        )
+    assert resp.status_code == 422
+    body = resp.json()
+    assert body["field"] == "clearance_mm"
+    assert body["allowed_range"]["preset"] == "oshpark_2layer"
+
+
 def test_pcb_board_templates_exist_and_generate():
     with TestClient(app) as client:
         templates = client.get("/api/templates").json()
@@ -94,11 +125,14 @@ def test_pcb_board_templates_exist_and_generate():
         # each board template has width/height fields with bounds
         for t in boards:
             names = {f["name"] for f in t["fields"]}
-            assert {"width_mm", "height_mm", "track_width_mm", "clearance_mm"} <= names
+            assert {"width_mm", "height_mm", "track_width_mm", "clearance_mm", "fab_preset"} <= names
             for f in t["fields"]:
-                assert f["min"] is not None
-                assert f["max"] is not None
                 assert f["default"] is not None
+                if f.get("type") in ("number", "integer"):
+                    assert f["min"] is not None
+                    assert f["max"] is not None
+                else:
+                    assert f.get("allowed_values")
         resp = client.post(
             "/api/templates/pcb-board-led-blinker/generate",
             json={"values": {"width_mm": 60, "height_mm": 40, "track_width_mm": 0.2, "clearance_mm": 0.2}},

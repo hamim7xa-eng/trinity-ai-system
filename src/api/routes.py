@@ -1266,6 +1266,13 @@ _PCB_BOARD_TEMPLATES: list[dict[str, Any]] = [
 ]
 
 
+FAB_PRESETS: dict[str, dict[str, Any]] = {
+    "generic": {"label": "Generic", "min_track_mm": 0.1, "min_clearance_mm": 0.1, "min_board_mm": 20, "max_board_mm": 300},
+    "jlc_standard": {"label": "JLC (standard)", "min_track_mm": 0.127, "min_clearance_mm": 0.127, "min_board_mm": 20, "max_board_mm": 400},
+    "oshpark_2layer": {"label": "OSH Park 2-layer", "min_track_mm": 0.1524, "min_clearance_mm": 0.1524, "min_board_mm": 15, "max_board_mm": 300},
+}
+
+
 def _pcb_board_templates() -> list[dict[str, Any]]:
     templates: list[dict[str, Any]] = []
     for spec in _PCB_BOARD_TEMPLATES:
@@ -1274,6 +1281,7 @@ def _pcb_board_templates() -> list[dict[str, Any]]:
             {"name": "height_mm", "label": "Board height", "unit": "mm", "type": "number", "min": 20, "max": 300, "default": 40, "help_text": "Board height in mm."},
             {"name": "track_width_mm", "label": "Track width", "unit": "mm", "type": "number", "min": 0.1, "max": 5, "default": 0.2, "help_text": "Copper track width."},
             {"name": "clearance_mm", "label": "Clearance", "unit": "mm", "type": "number", "min": 0.1, "max": 5, "default": 0.2, "help_text": "Minimum clearance."},
+            {"name": "fab_preset", "label": "Fab preset", "unit": "", "type": "string", "min": None, "max": None, "default": "generic", "help_text": "Manufacturing preset; blocks boards that violate preset limits.", "allowed_values": list(FAB_PRESETS.keys())},
         ]
         templates.append({
             "id": spec["id"],
@@ -1400,6 +1408,17 @@ def _validate_template_values(template: dict[str, Any], values: dict[str, Any]) 
             else:
                 cleaned[name] = num
         else:
+            allowed = field.get("allowed_values")
+            if allowed is not None and value not in allowed:
+                raise HTTPException(
+                    status_code=422,
+                    detail={
+                        "field": name,
+                        "allowed_range": {"allowed_values": allowed},
+                        "value_received": value,
+                        "message": f"Field '{name}' must be one of: {', '.join(map(str, allowed))}.",
+                    },
+                )
             cleaned[name] = value
     return cleaned
 
@@ -1444,6 +1463,21 @@ async def generate_template(template_id: str, req: TemplateGenerateRequest) -> d
     if template["kind"] == "pcb":
         # Real PCB board templates generate via the PCB engine.
         if template.get("pcb_board"):
+            preset_name = str(values.get("fab_preset") or "generic")
+            preset = FAB_PRESETS.get(preset_name)
+            if preset is None:
+                raise _template_422("fab_preset", {"allowed_values": list(FAB_PRESETS.keys())}, preset_name)
+            # Fab preset blocks bad boards before generation.
+            for dim_name in ("width_mm", "height_mm"):
+                dim_val = float(values.get(dim_name, 0))
+                if dim_val < float(preset["min_board_mm"]):
+                    raise _template_422(dim_name, {"min": preset["min_board_mm"], "max": preset["max_board_mm"], "preset": preset_name}, dim_val)
+                if dim_val > float(preset["max_board_mm"]):
+                    raise _template_422(dim_name, {"min": preset["min_board_mm"], "max": preset["max_board_mm"], "preset": preset_name}, dim_val)
+            if float(values.get("track_width_mm", 0)) < float(preset["min_track_mm"]):
+                raise _template_422("track_width_mm", {"min": preset["min_track_mm"], "max": 5, "preset": preset_name}, values.get("track_width_mm"))
+            if float(values.get("clearance_mm", 0)) < float(preset["min_clearance_mm"]):
+                raise _template_422("clearance_mm", {"min": preset["min_clearance_mm"], "max": 5, "preset": preset_name}, values.get("clearance_mm"))
             params = {
                 "width_mm": values.get("width_mm", 50),
                 "height_mm": values.get("height_mm", 40),

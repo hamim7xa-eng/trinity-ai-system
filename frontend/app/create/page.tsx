@@ -238,6 +238,20 @@ export default function CreatePage() {
                           <span style={{ fontWeight: 600 }}>
                             {f.label} {f.unit ? <span className="ws-muted">({f.unit})</span> : null}
                           </span>
+                          {f.allowed_values && f.type !== 'number' && f.type !== 'integer' ? (
+                            <select
+                              aria-label={f.label}
+                              name={f.name}
+                              value={values[f.name] ?? ''}
+                              onChange={(e) => {
+                                setValues((prev) => ({ ...prev, [f.name]: e.target.value }));
+                                setFieldErrors((prev) => { const n = { ...prev }; delete n[f.name]; return n; });
+                              }}
+                              className="ws-input"
+                            >
+                              {f.allowed_values.map((v) => <option key={String(v)} value={String(v)}>{String(v)}</option>)}
+                            </select>
+                          ) : (
                           <input
                             aria-label={f.label}
                             name={f.name}
@@ -250,6 +264,7 @@ export default function CreatePage() {
                             className="ws-input"
                             placeholder={f.default == null ? '' : String(f.default)}
                           />
+                          )}
                           <span className="ws-muted" style={{ fontSize: 12 }}>
                             {f.min != null || f.max != null ? <>Range: {f.min != null ? `${f.min_exclusive ? '>' : '>='} ${f.min}` : 'any'} to {f.max != null ? `<= ${f.max}` : 'any'}{f.unit ? ` ${f.unit}` : ''}. </> : null}
                             {f.help_text || ''}

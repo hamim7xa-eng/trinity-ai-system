@@ -235,6 +235,8 @@ class TemplateField(BaseModel):
     max: float | int | None = None
     default: float | int | str | bool | None = None
     help_text: str = ""
+    min_exclusive: bool = False
+    allowed_values: list[float | int | str] | None = None
 
 
 class TemplateOut(BaseModel):
