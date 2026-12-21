@@ -39,13 +39,13 @@ from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_valida
 
 __all__ = [
     "DATA_DIR",
+    "DEMO_ENV",
     "DataStatus",
     "DatasetError",
     "FabDataset",
     "FabRecord",
     "PartDataset",
     "PartPriceRecord",
-    "DEMO_ENV",
     "demo_enabled",
     "load_dataset",
     "load_demo_datasheets",
