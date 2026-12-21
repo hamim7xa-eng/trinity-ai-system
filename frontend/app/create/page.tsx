@@ -160,7 +160,12 @@ export default function CreatePage() {
       if (selected.kind === 'cad') {
         setCadResult(body as TrinityResult);
       } else {
-        setPcbResult(body as PcbResult);
+        // Real PCB board templates return a ToolResponse-shaped result.
+        if (body && typeof body === 'object' && ('result' in body || 'artifacts' in body) && !('record' in body)) {
+          setCadResult(body as TrinityResult);
+        } else {
+          setPcbResult(body as PcbResult);
+        }
       }
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Generation failed.');

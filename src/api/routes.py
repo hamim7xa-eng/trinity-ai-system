@@ -1206,6 +1206,88 @@ def _cad_templates() -> list[dict[str, Any]]:
     return templates
 
 
+_PCB_BOARD_TEMPLATES: list[dict[str, Any]] = [
+    {
+        "id": "pcb-board-led-blinker",
+        "kind": "pcb",
+        "title": "LED Blinker Board",
+        "description": "Simple 2-resistor LED blinker board (real routed board).",
+        "default_netlist": {"R1": {"nets": ["VCC", "LED"]}, "R2": {"nets": ["LED", "GND"]}},
+    },
+    {
+        "id": "pcb-board-power-supply",
+        "kind": "pcb",
+        "title": "Power Supply Board",
+        "description": "Basic regulator + decoupling capacitor board.",
+        "default_netlist": {"U1": {"nets": ["VIN", "VOUT", "GND"]}, "C1": {"nets": ["VOUT", "GND"]}},
+    },
+    {
+        "id": "pcb-board-sensor-node",
+        "kind": "pcb",
+        "title": "Sensor Node Board",
+        "description": "MCU + sensor 2-part board.",
+        "default_netlist": {"U1": {"nets": ["VCC", "SCL", "SDA", "GND"]}, "R1": {"nets": ["SCL", "VCC"]}},
+    },
+    {
+        "id": "pcb-board-motor-driver",
+        "kind": "pcb",
+        "title": "Motor Driver Board",
+        "description": "Driver IC + flyback/passive board.",
+        "default_netlist": {"U1": {"nets": ["VM", "OUT1", "OUT2", "GND"]}, "C1": {"nets": ["VM", "GND"]}},
+    },
+    {
+        "id": "pcb-board-usb-breakout",
+        "kind": "pcb",
+        "title": "USB Breakout Board",
+        "description": "USB connector + pull resistor breakout board.",
+        "default_netlist": {"U1": {"nets": ["VBUS", "D+", "D-", "GND"]}, "R1": {"nets": ["D+", "VBUS"]}},
+    },
+    {
+        "id": "pcb-board-regulator-module",
+        "kind": "pcb",
+        "title": "Regulator Module Board",
+        "description": "Linear regulator with input/output caps.",
+        "default_netlist": {"U1": {"nets": ["VIN", "VOUT", "GND"]}, "C1": {"nets": ["VIN", "GND"]}, "C2": {"nets": ["VOUT", "GND"]}},
+    },
+    {
+        "id": "pcb-board-i2c-breakout",
+        "kind": "pcb",
+        "title": "I2C Breakout Board",
+        "description": "I2C device with two pull-up resistors.",
+        "default_netlist": {"U1": {"nets": ["VCC", "GND", "SCL", "SDA"]}, "R1": {"nets": ["SCL", "VCC"]}, "R2": {"nets": ["SDA", "VCC"]}},
+    },
+    {
+        "id": "pcb-board-mcu-minimal",
+        "kind": "pcb",
+        "title": "MCU Minimal Board",
+        "description": "Minimal MCU + decoupling capacitor board.",
+        "default_netlist": {"U1": {"nets": ["VCC", "GND", "IO1", "IO2"]}, "C1": {"nets": ["VCC", "GND"]}},
+    },
+]
+
+
+def _pcb_board_templates() -> list[dict[str, Any]]:
+    templates: list[dict[str, Any]] = []
+    for spec in _PCB_BOARD_TEMPLATES:
+        fields = [
+            {"name": "width_mm", "label": "Board width", "unit": "mm", "type": "number", "min": 20, "max": 300, "default": 50, "help_text": "Board width in mm."},
+            {"name": "height_mm", "label": "Board height", "unit": "mm", "type": "number", "min": 20, "max": 300, "default": 40, "help_text": "Board height in mm."},
+            {"name": "track_width_mm", "label": "Track width", "unit": "mm", "type": "number", "min": 0.1, "max": 5, "default": 0.2, "help_text": "Copper track width."},
+            {"name": "clearance_mm", "label": "Clearance", "unit": "mm", "type": "number", "min": 0.1, "max": 5, "default": 0.2, "help_text": "Minimum clearance."},
+        ]
+        templates.append({
+            "id": spec["id"],
+            "kind": "pcb",
+            "title": spec["title"],
+            "description": spec["description"],
+            "fields": fields,
+            "requires_native": False,
+            "pcb_board": True,
+            "default_netlist": spec["default_netlist"],
+        })
+    return templates
+
+
 def _reference_templates() -> list[dict[str, Any]]:
     from src.engines.crosscheck import library
 
@@ -1254,7 +1336,7 @@ def _reference_templates() -> list[dict[str, Any]]:
 
 
 def _all_templates() -> list[dict[str, Any]]:
-    return [*_cad_templates(), *_reference_templates()]
+    return [*_cad_templates(), *_pcb_board_templates(), *_reference_templates()]
 
 
 def _template_by_id(template_id: str) -> dict[str, Any]:
@@ -1360,6 +1442,21 @@ async def generate_template(template_id: str, req: TemplateGenerateRequest) -> d
         return await asyncio.to_thread(job_manager.run_sync, "cad", "generate", parameters)
 
     if template["kind"] == "pcb":
+        # Real PCB board templates generate via the PCB engine.
+        if template.get("pcb_board"):
+            params = {
+                "width_mm": values.get("width_mm", 50),
+                "height_mm": values.get("height_mm", 40),
+                "track_width_mm": values.get("track_width_mm", 0.2),
+                "clearance_mm": values.get("clearance_mm", 0.2),
+                "netlist": template.get("default_netlist") or {},
+            }
+            result = await asyncio.to_thread(job_manager.run_sync, "pcb", "generate", params)
+            if isinstance(result, dict):
+                result.setdefault("template_id", template["id"])
+                result.setdefault("kind", "pcb")
+            return result
+
         design_id = str(template.get("reference_design_id") or template["id"].removeprefix("pcb-"))
         # Validate dimensions already done. Use project-from-reference as the PCB operation.
         record = await project_from_reference(design_id)

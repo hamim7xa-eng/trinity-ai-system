@@ -84,3 +84,30 @@ def test_template_generate_pcb_reference():
     assert body["success"] is True
     assert body["kind"] == "pcb"
     assert body["record"]["record_id"]
+
+
+def test_pcb_board_templates_exist_and_generate():
+    with TestClient(app) as client:
+        templates = client.get("/api/templates").json()
+        boards = [t for t in templates if t["id"].startswith("pcb-board-")]
+        assert len(boards) >= 6
+        # each board template has width/height fields with bounds
+        for t in boards:
+            names = {f["name"] for f in t["fields"]}
+            assert {"width_mm", "height_mm", "track_width_mm", "clearance_mm"} <= names
+            for f in t["fields"]:
+                assert f["min"] is not None
+                assert f["max"] is not None
+                assert f["default"] is not None
+        resp = client.post(
+            "/api/templates/pcb-board-led-blinker/generate",
+            json={"values": {"width_mm": 60, "height_mm": 40, "track_width_mm": 0.2, "clearance_mm": 0.2}},
+        )
+    assert resp.status_code == 200
+    body = resp.json()
+    assert body["success"] is True
+    assert body["result"]["board_width_mm"] == 60.0
+    assert body["result"]["board_height_mm"] == 40.0
+    assert isinstance(body["result"]["components"], list)
+    assert body["validation"]["status"] in ("VALIDATED", "FAILED", "WARNING", "VERIFIED", "GENERATED")
+
