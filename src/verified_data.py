@@ -29,6 +29,7 @@ Unverified records are never used to fill a price or capability: only
 from __future__ import annotations
 
 import json
+import os
 from datetime import date
 from enum import StrEnum
 from pathlib import Path
@@ -44,7 +45,10 @@ __all__ = [
     "FabRecord",
     "PartDataset",
     "PartPriceRecord",
+    "DEMO_ENV",
+    "demo_enabled",
     "load_dataset",
+    "load_demo_datasheets",
     "worst_status",
 ]
 
@@ -53,11 +57,12 @@ DATA_DIR = REPO_ROOT / "data"
 
 
 class DataStatus(StrEnum):
-    """The three honest states a G14/G15 dataset can be in."""
+    """Honest states a G14/G15 dataset can be in."""
 
     VERIFIED = "VERIFIED"
     PARTIAL = "PARTIAL"
     UNVERIFIED_PLACEHOLDER = "UNVERIFIED_PLACEHOLDER"
+    DEMO = "DEMO"
 
 
 class DatasetError(RuntimeError):
@@ -68,7 +73,57 @@ _RANK: dict[DataStatus, int] = {
     DataStatus.VERIFIED: 0,
     DataStatus.PARTIAL: 1,
     DataStatus.UNVERIFIED_PLACEHOLDER: 2,
+    DataStatus.DEMO: 3,
 }
+
+
+DEMO_ENV = "TRINITY_DEMO_DATA"
+_TRUTHY = {"1", "true", "yes", "on"}
+
+
+def demo_enabled() -> bool:
+    """True when synthetic demo data is explicitly enabled.
+
+    Demo mode is OFF unless TRINITY_DEMO_DATA is 1/true/yes/on.
+    It is refused when a live Razorpay key is configured, so demo data cannot
+    be served by a live deployment.
+    """
+    value = os.getenv(DEMO_ENV, "").strip().lower()
+    if value not in _TRUTHY:
+        return False
+    razorpay = os.getenv("RAZORPAY_KEY_ID", "").strip().lower()
+    if razorpay.startswith("rzp_live"):
+        raise DatasetError(
+            f"{DEMO_ENV}=1 is not allowed when RAZORPAY_KEY_ID is a live key (rzp_live...). "
+            "Remove TRINITY_DEMO_DATA or use test keys."
+        )
+    return True
+
+
+def load_demo_datasheets() -> dict[str, dict[str, Any]]:
+    """Return demo datasheet facts keyed by part id, or {} when demo is off."""
+    if not demo_enabled():
+        return {}
+    path = DATA_DIR / "datasheets.demo.json"
+    if not path.exists():
+        raise DatasetError(f"demo datasheets missing: {path}")
+    raw = _read_json(path)
+    status = str(raw.get("status", "")).strip().upper()
+    if status != DataStatus.DEMO.value:
+        raise DatasetError(
+            f"{path}: demo datasheets status must be DEMO, got {status or '<missing>'!s}"
+        )
+    sheets = raw.get("datasheets")
+    if not isinstance(sheets, dict):
+        raise DatasetError(f"{path}: 'datasheets' must be a JSON object")
+    out: dict[str, dict[str, Any]] = {}
+    for part_id, sheet in sheets.items():
+        if not isinstance(part_id, str) or not part_id.strip():
+            raise DatasetError(f"{path}: datasheet keys must be non-empty strings")
+        if not isinstance(sheet, dict):
+            raise DatasetError(f"{path}: datasheet {part_id!r} must be an object")
+        out[part_id.strip()] = dict(sheet)
+    return out
 
 
 def worst_status(*statuses: DataStatus) -> DataStatus:
@@ -237,6 +292,29 @@ def _status_for(records: list[dict[str, Any]]) -> DataStatus:
     return DataStatus.UNVERIFIED_PLACEHOLDER
 
 
+def _load_demo(name: str, model: type[PartDataset] | type[FabDataset]) -> tuple[list[dict[str, Any]], DataStatus]:
+    base = DATA_DIR
+    path = base / f"{name}.demo.json"
+    if not path.exists():
+        raise DatasetError(f"{name}: demo data enabled but missing {path}")
+    raw = _read_json(path)
+    try:
+        parsed = model.model_validate(raw)
+    except ValidationError as exc:
+        raise DatasetError(_format_validation_error(path, name, raw, exc)) from exc
+    if parsed.status is not DataStatus.DEMO:
+        raise DatasetError(
+            f"{path}: demo dataset status must be DEMO, got {parsed.status.value}"
+        )
+    records = [record.model_dump(mode="json") for record in parsed.records]
+    bad = [r.get("id", "?") for r in records if not str(r.get("source_name", "")).startswith("DEMO")]
+    if bad:
+        raise DatasetError(
+            f"{path}: demo records must have source_name starting with 'DEMO' (bad ids: {bad[:5]})"
+        )
+    return records, DataStatus.DEMO
+
+
 def load_dataset(
     name: str,
     *,
@@ -251,6 +329,9 @@ def load_dataset(
     model = _MODELS.get(name)
     if model is None:
         raise ValueError(f"unknown dataset {name!r}; expected 'g14' or 'g15'")
+
+    if root is None and demo_enabled():
+        return _load_demo(name, model)
 
     base = Path(root) if root is not None else DATA_DIR
     real = base / f"{name}.json"
