@@ -16,6 +16,7 @@ from typing import Any
 
 from src.engines.base import BaseEngine, EngineResult, ValidationResult
 from src.core.errors import RequestValidationError
+from src.verified_data import load_demo_datasheets
 
 
 class VerificationError(RequestValidationError):
@@ -85,10 +86,16 @@ def _parts_database() -> dict[str, Any]:
         raw = json.loads(path.read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError):
         return {}
+    demo_sheets = load_demo_datasheets()
     db: dict[str, Any] = {}
     for entry in raw.get("parts", []) if isinstance(raw, dict) else []:
         if not isinstance(entry, dict):
             continue
+        entry = dict(entry)
+        if not entry.get("datasheet"):
+            sheet = demo_sheets.get(str(entry.get("id") or ""))
+            if sheet:
+                entry["datasheet"] = dict(sheet)
         keys: list[Any] = [entry.get("id"), entry.get("name"), entry.get("bom_value")]
         aliases = entry.get("aliases")
         if isinstance(aliases, list):
